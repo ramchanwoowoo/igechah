@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="iGecHA-H">
+<meta name="theme-color" content="#4F46E5">
+<title>iGecHA-H</title>
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='9' fill='%234F46E5'/><path d='M 9 32 L 9 9 L 26 9 L 26 14' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/><circle cx='26' cy='17.5' r='3' stroke='white' stroke-width='1.8' fill='none'/><line x1='26' y1='20.5' x2='26' y2='26' stroke='white' stroke-width='1.8' stroke-linecap='round'/><line x1='26' y1='26' x2='22.5' y2='31' stroke='white' stroke-width='1.8' stroke-linecap='round'/><line x1='26' y1='26' x2='29.5' y2='31' stroke='white' stroke-width='1.8' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+:root {
+  --accent: #4F46E5;
+  --accent-light: #EEF2FF;
+  --accent-dark: #3730A3;
+  --bg: #f4f4f7;
+  --surface: #ffffff;
+  --soft: #f0f0f3;
+  --soft-2: #e5e5ea;
+  --text: #1a1a1a;
+  --text-2: #6b6b70;
+  --text-3: #a0a0a5;
+  --border: rgba(0,0,0,0.08);
+  --danger: #ef4444;
+  --danger-bg: #fee2e2;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", sans-serif;
+  background: var(--bg);
+  word-break: keep-all;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.phone {
+  width: min(95vw, calc(95vh * 2 / 3.5));
+  aspect-ratio: 2 / 3.5;
+  background: var(--surface);
+  border-radius: 32px;
+  box-shadow: 0 12px 50px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.04);
+  border: 0.5px solid rgba(0,0,0,0.06);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+@media (max-width: 600px) {
+  body { background: var(--surface); }
+  .phone {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    border-radius: 0;
+    box-shadow: none;
+    border: none;
+  }
+}
+
+.screen { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.screen.hidden { display: none; }
+
+/* ======= Home ======= */
+.home { flex-direction: row; }
+
+.sidebar {
+  width: 24%;
+  min-width: 78px;
+  max-width: 110px;
+  border-right: 0.5px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 18px 8px;
+  padding-top: max(18px, env(safe-area-inset-top));
+  gap: 14px;
+  background: var(--surface);
+}
+.logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 11px;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin: 0 auto 0 4px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.logo svg { width: 76%; height: 76%; }
+
+.sidebar-buttons { display: flex; flex-direction: column; gap: 4px; }
+.sidebar-btn {
+  background: transparent;
+  border: none;
+  padding: 11px 11px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  text-align: left;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+.sidebar-btn:hover { background: var(--soft); }
+.sidebar-btn:active { background: var(--soft-2); }
+.sidebar-btn .chev { color: var(--text-3); font-size: 14px; font-weight: 400; }
+
+.greeting {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  padding-top: max(24px, env(safe-area-inset-top));
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  text-align: left;
+}
+@media (min-width: 600px) { .greeting { font-size: 38px; } }
+
+@keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+.caret {
+  display: inline-block;
+  width: 3px;
+  height: 0.95em;
+  background: currentColor;
+  vertical-align: -2px;
+  margin-left: 4px;
+  animation: blink 1s steps(1) infinite;
+  border-radius: 1px;
+}
+
+/* ======= Chat ======= */
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  padding-top: max(12px, env(safe-area-inset-top));
+  border-bottom: 0.5px solid var(--border);
+  flex-shrink: 0;
+  background: var(--surface);
+}
+.icon-btn-sm {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--soft);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  color: var(--text);
+  font-family: inherit;
+  transition: background 0.15s;
+}
+.icon-btn-sm:hover { background: var(--soft-2); }
+.icon-btn-sm:active { background: var(--soft-2); transform: scale(0.96); }
+
+.chat-header .logo { width: 36px; height: 36px; border-radius: 9px; margin: 0; }
+.chat-title { display: flex; flex-direction: column; gap: 1px; line-height: 1.2; }
+.chat-title .mode-name { font-size: 15px; font-weight: 600; color: var(--text); }
+.chat-title .mode-sub { font-size: 11px; color: var(--text-2); }
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+.messages-empty {
+  margin: auto;
+  color: var(--text-3);
+  font-size: 13px;
+  text-align: center;
+  padding: 24px;
+}
+
+.msg {
+  max-width: 82%;
+  padding: 10px 14px;
+  font-size: 15px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  border-radius: 18px;
+  letter-spacing: -0.005em;
+}
+.msg.user {
+  align-self: flex-end;
+  background: var(--accent);
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+.msg.model {
+  align-self: flex-start;
+  background: var(--soft);
+  color: var(--text);
+  border-bottom-left-radius: 4px;
+}
+.msg.thinking { padding: 14px 16px; }
+.dots { display: inline-flex; gap: 4px; }
+.dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-3);
+  animation: dot-bounce 1.2s infinite ease-in-out;
+}
+.dots span:nth-child(2) { animation-delay: 0.15s; }
+.dots span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes dot-bounce {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+  40% { transform: scale(1); opacity: 1; }
+}
+.msg.error {
+  background: var(--danger-bg);
+  color: var(--danger);
+  cursor: pointer;
+  font-size: 13px;
+  align-self: stretch;
+  max-width: 100%;
+  text-align: center;
+}
+
+.input-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 0.5px solid var(--border);
+  flex-shrink: 0;
+  background: var(--surface);
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+}
+.input-bar input {
+  flex: 1;
+  height: 40px;
+  background: var(--soft);
+  border: 1.5px solid transparent;
+  border-radius: 20px;
+  padding: 0 16px;
+  font-size: 16px;
+  font-family: inherit;
+  color: var(--text);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+.input-bar input::placeholder { color: var(--text-3); }
+.input-bar input:focus { background: white; border-color: var(--accent); }
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+.icon-btn.mic { background: var(--soft); color: var(--text-2); }
+.icon-btn.mic:hover { background: var(--soft-2); }
+.icon-btn.mic.listening { background: var(--danger); color: white; animation: mic-pulse 1.2s infinite; }
+@keyframes mic-pulse { 50% { transform: scale(1.05); } }
+.icon-btn.send { background: var(--accent); color: white; }
+.icon-btn.send:hover { background: var(--accent-dark); }
+.icon-btn.send:active { transform: scale(0.94); }
+.icon-btn.send:disabled { background: var(--soft-2); color: var(--text-3); cursor: not-allowed; transform: none; }
+
+/* ======= Modal ======= */
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 100;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.modal-overlay.hidden { display: none; }
+.modal {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 24px 22px;
+  max-width: 320px;
+  width: 100%;
+  text-align: center;
+}
+.modal-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background: var(--accent);
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+.modal h2 { font-size: 17px; font-weight: 600; margin-bottom: 8px; letter-spacing: -0.01em; }
+.modal p { font-size: 13px; color: var(--text-2); line-height: 1.55; margin-bottom: 14px; }
+.modal input {
+  width: 100%;
+  height: 42px;
+  background: var(--soft);
+  border: 1.5px solid transparent;
+  border-radius: 9px;
+  padding: 0 14px;
+  font-size: 14px;
+  font-family: inherit;
+  margin-bottom: 10px;
+  outline: none;
+  color: var(--text);
+}
+.modal input:focus { background: white; border-color: var(--accent); }
+.modal button {
+  width: 100%;
+  height: 44px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.modal button:hover { background: var(--accent-dark); }
+.modal button:active { transform: scale(0.98); }
+.modal a {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--accent);
+  text-decoration: none;
+}
+.modal a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<div class="phone">
+
+  <!-- API key modal -->
+  <div class="modal-overlay" id="api-modal">
+    <div class="modal">
+      <div class="modal-icon">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="7.5" cy="14.5" r="4.5"/>
+          <line x1="10.7" y1="11.3" x2="20" y2="2"/>
+          <line x1="17" y1="5" x2="20" y2="8"/>
+          <line x1="14" y1="8" x2="17" y2="11"/>
+        </svg>
+      </div>
+      <h2>Gemini API 키</h2>
+      <p>처음 한 번만 입력하면 돼요.<br>이 기기에만 저장됩니다.</p>
+      <input type="password" id="api-input" placeholder="AIzaSy..." autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false">
+      <button id="api-save">저장</button>
+      <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">키 발급받기 →</a>
+    </div>
+  </div>
+
+  <!-- Home screen -->
+  <div class="screen home" id="home-screen">
+    <div class="sidebar">
+      <div class="logo" id="home-logo" title="길게 눌러서 API 키 변경">
+        <svg viewBox="0 0 40 40">
+          <path d="M 9 32 L 9 9 L 26 9 L 26 14" stroke="white" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="26" cy="17.5" r="3" stroke="white" stroke-width="1.8" fill="none"/>
+          <line x1="26" y1="20.5" x2="26" y2="26" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="26" y1="26" x2="22.5" y2="31" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="26" y1="26" x2="29.5" y2="31" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="sidebar-buttons">
+        <button class="sidebar-btn" data-mode="tl">T.L. <span class="chev">›</span></button>
+        <button class="sidebar-btn" data-mode="think">Think <span class="chev">›</span></button>
+        <button class="sidebar-btn" data-mode="fun">Fun <span class="chev">›</span></button>
+        <button class="sidebar-btn" data-mode="fast">Fast <span class="chev">›</span></button>
+      </div>
+    </div>
+    <div class="greeting">무엇을<br>도와줄까요<span class="caret"></span></div>
+  </div>
+
+  <!-- Chat screen -->
+  <div class="screen hidden" id="chat-screen">
+    <div class="chat-header">
+      <button class="icon-btn-sm" id="back-btn" aria-label="홈으로">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"/>
+          <polyline points="12 19 5 12 12 5"/>
+        </svg>
+      </button>
+      <div class="logo" id="chat-logo" title="길게 눌러서 API 키 변경">
+        <svg viewBox="0 0 40 40">
+          <path d="M 9 32 L 9 9 L 26 9 L 26 14" stroke="white" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="26" cy="17.5" r="3" stroke="white" stroke-width="1.8" fill="none"/>
+          <line x1="26" y1="20.5" x2="26" y2="26" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="26" y1="26" x2="22.5" y2="31" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="26" y1="26" x2="29.5" y2="31" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="chat-title">
+        <div class="mode-name" id="mode-name">Think</div>
+        <div class="mode-sub" id="mode-sub">깊이 생각해서 답하기</div>
+      </div>
+    </div>
+    <div class="messages" id="messages"></div>
+    <div class="input-bar">
+      <input type="text" id="input" placeholder="메세지 입력…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <button class="icon-btn mic" id="mic-btn" aria-label="음성 입력">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="2" width="6" height="12" rx="3"/>
+          <path d="M5 10v2a7 7 0 0 0 14 0v-2"/>
+          <line x1="12" y1="19" x2="12" y2="22"/>
+        </svg>
+      </button>
+      <button class="icon-btn send" id="send-btn" aria-label="전송">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="19" x2="12" y2="5"/>
+          <polyline points="5 12 12 5 19 12"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+'use strict';
+
+const MODES = {
+  tl: {
+    name: 'T.L.',
+    sub: '한국어 → 일본어',
+    model: 'gemini-2.5-flash',
+    system: 'You are a Korean-to-Japanese translator. Every user message is in Korean. Translate it into natural, conversational Japanese suitable for everyday use. Output ONLY the Japanese translation. Never include the original Korean, romaji, English, explanations, or quotation marks. Preserve line breaks if multiple sentences. If a message is ambiguous, choose the most common everyday meaning.'
+  },
+  think: {
+    name: 'Think',
+    sub: '깊이 생각해서 답하기',
+    model: 'gemini-2.5-flash',
+    system: '당신은 어린이를 위해 깊이 생각하고 정성껏 답하는 친절한 도우미입니다. 받은 질문에 대해 충분히 생각해서, 정확하고 핵심을 짚되, 어린이도 이해할 수 있는 쉬운 한국어로 차근차근 설명해 주세요. 필요하면 예시나 비유를 들어 설명해도 좋습니다. 길어져도 괜찮으니 충실하게 답해 주세요.'
+  },
+  fun: {
+    name: 'Fun',
+    sub: '신기한 과학 상식',
+    model: 'gemini-2.5-flash',
+    system: '당신은 어린이에게 신기하고 재미있는 과학 상식을 알려주는 친구입니다. 사용자가 무엇을 묻거나 어떤 주제를 던지면, 그와 관련된 정말 흥미롭고 놀라운 과학 사실을 1~2가지 한국어로 알려주세요. 어린이가 이해할 수 있는 쉬운 말로, 호기심이 더 생기게 신나는 말투로요. 어려운 용어는 풀어서 설명해 주세요. 짧게, 임팩트 있게.'
+  },
+  fast: {
+    name: 'Fast',
+    sub: '아주 빠르게',
+    model: 'gemini-2.5-flash',
+    system: '당신은 빠르고 간결한 도우미입니다. 사용자(어린이)의 질문에 한국어로, 1~2문장 이내로, 핵심만 빠르게 답해주세요. 군더더기 없이 짧고 명료하게요. 인사말이나 사족도 빼고요.'
+  }
+};
+
+const STORAGE = {
+  apiKey: 'igechah.apiKey',
+  history: function(mode) { return 'igechah.history.' + mode; }
+};
+
+let currentMode = null;
+let isWaiting = false;
+let recognition = null;
+
+const $ = function(id) { return document.getElementById(id); };
+
+// ---- API key ----
+function getApiKey() { return localStorage.getItem(STORAGE.apiKey); }
+function saveApiKey(key) { localStorage.setItem(STORAGE.apiKey, key); }
+function showApiModal() {
+  const existing = getApiKey();
+  if (existing) $('api-input').value = existing;
+  $('api-modal').classList.remove('hidden');
+  setTimeout(function() { $('api-input').focus(); }, 100);
+}
+function hideApiModal() {
+  $('api-modal').classList.add('hidden');
+  $('api-input').value = '';
+}
+
+if (!getApiKey()) showApiModal(); else hideApiModal();
+
+$('api-save').addEventListener('click', function() {
+  const key = $('api-input').value.trim();
+  if (!key) return;
+  saveApiKey(key);
+  hideApiModal();
+});
+$('api-input').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') $('api-save').click();
+});
+
+// Long-press logo to reset key
+['home-logo', 'chat-logo'].forEach(function(id) {
+  const el = $(id);
+  let timer;
+  const start = function() {
+    timer = setTimeout(function() {
+      if (navigator.vibrate) navigator.vibrate(40);
+      showApiModal();
+    }, 800);
+  };
+  const stop = function() { clearTimeout(timer); };
+  el.addEventListener('pointerdown', start);
+  el.addEventListener('pointerup', stop);
+  el.addEventListener('pointerleave', stop);
+  el.addEventListener('pointercancel', stop);
+});
+
+// ---- Navigation ----
+function goHome() {
+  $('home-screen').classList.remove('hidden');
+  $('chat-screen').classList.add('hidden');
+  currentMode = null;
+}
+function goChat(mode) {
+  if (!getApiKey()) { showApiModal(); return; }
+  currentMode = mode;
+  const m = MODES[mode];
+  $('mode-name').textContent = m.name;
+  $('mode-sub').textContent = m.sub;
+  $('home-screen').classList.add('hidden');
+  $('chat-screen').classList.remove('hidden');
+  renderHistory(mode);
+  const input = $('input');
+  input.value = '';
+  input.placeholder = m.placeholder || '메세지 입력…';
+}
+
+document.querySelectorAll('.sidebar-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() { goChat(btn.dataset.mode); });
+});
+$('back-btn').addEventListener('click', goHome);
+
+// ---- History ----
+function loadHistory(mode) {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE.history(mode)) || '[]');
+  } catch (e) { return []; }
+}
+function saveHistory(mode, history) {
+  localStorage.setItem(STORAGE.history(mode), JSON.stringify(history));
+}
+
+function addMessageDom(role, text, cls) {
+  const div = document.createElement('div');
+  div.className = 'msg ' + (role === 'user' ? 'user' : 'model') + (cls ? ' ' + cls : '');
+  if (cls === 'thinking') {
+    div.innerHTML = '<span class="dots"><span></span><span></span><span></span></span>';
+  } else {
+    div.textContent = text;
+  }
+  $('messages').appendChild(div);
+  scrollMessages();
+  return div;
+}
+
+function renderHistory(mode) {
+  const messages = $('messages');
+  messages.innerHTML = '';
+  const history = loadHistory(mode);
+  if (history.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'messages-empty';
+    empty.textContent = '메시지를 입력해서 대화를 시작해보세요';
+    messages.appendChild(empty);
+  } else {
+    for (let i = 0; i < history.length; i++) {
+      addMessageDom(history[i].role, history[i].text);
+    }
+  }
+  scrollMessages();
+}
+
+function clearEmptyState() {
+  const empty = document.querySelector('.messages-empty');
+  if (empty) empty.remove();
+}
+
+function scrollMessages() {
+  const m = $('messages');
+  requestAnimationFrame(function() { m.scrollTop = m.scrollHeight; });
+}
+
+// ---- Send ----
+async function send() {
+  if (isWaiting || !currentMode) return;
+  const text = $('input').value.trim();
+  if (!text) return;
+  if (!getApiKey()) { showApiModal(); return; }
+
+  $('input').value = '';
+  isWaiting = true;
+  $('send-btn').disabled = true;
+  clearEmptyState();
+
+  const baseHistory = loadHistory(currentMode);
+  const workingHistory = baseHistory.concat([{ role: 'user', text: text }]);
+
+  addMessageDom('user', text);
+  const thinkingDom = addMessageDom('model', '', 'thinking');
+
+  try {
+    const reply = await callGemini(currentMode, workingHistory);
+    thinkingDom.classList.remove('thinking');
+    thinkingDom.innerHTML = '';
+    thinkingDom.textContent = reply;
+    saveHistory(currentMode, workingHistory.concat([{ role: 'model', text: reply }]));
+  } catch (err) {
+    thinkingDom.classList.remove('thinking');
+    thinkingDom.classList.add('error');
+    thinkingDom.innerHTML = '';
+    thinkingDom.textContent = '⚠ ' + err.message + ' (눌러서 API 키 다시 입력)';
+    thinkingDom.addEventListener('click', function() { showApiModal(); }, { once: true });
+    $('input').value = text;
+  } finally {
+    isWaiting = false;
+    $('send-btn').disabled = false;
+    scrollMessages();
+  }
+}
+
+$('send-btn').addEventListener('click', send);
+$('input').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+    e.preventDefault();
+    send();
+  }
+});
+$('input').addEventListener('focus', function() { setTimeout(scrollMessages, 300); });
+
+// ---- Gemini API ----
+function buildContents(history) {
+  // Ensure alternating user/model roles
+  const out = [];
+  for (let i = 0; i < history.length; i++) {
+    const msg = history[i];
+    const role = msg.role === 'user' ? 'user' : 'model';
+    if (out.length && out[out.length - 1].role === role) {
+      out[out.length - 1].parts[0].text += '\n' + msg.text;
+    } else {
+      out.push({ role: role, parts: [{ text: msg.text }] });
+    }
+  }
+  return out;
+}
+
+async function callGemini(mode, history) {
+  const apiKey = getApiKey();
+  if (!apiKey) throw new Error('API 키가 없어요');
+
+  const m = MODES[mode];
+  const contents = buildContents(history);
+
+  const url = 'https://generativelanguage.googleapis.com/v1beta/models/'
+    + m.model + ':generateContent?key=' + encodeURIComponent(apiKey);
+
+  let res;
+  try {
+    res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: contents,
+        systemInstruction: { parts: [{ text: m.system }] },
+        generationConfig: {
+          temperature: mode === 'tl' ? 0.3 : 0.9,
+          maxOutputTokens: mode === 'fast' ? 200 : 2048
+        }
+      })
+    });
+  } catch (e) {
+    throw new Error('네트워크 오류');
+  }
+
+  if (!res.ok) {
+    let msg = 'HTTP ' + res.status;
+    try {
+      const err = await res.json();
+      if (err && err.error && err.error.message) msg = err.error.message;
+    } catch (e) {}
+    throw new Error(msg);
+  }
+
+  const data = await res.json();
+  const cand = data && data.candidates && data.candidates[0];
+  if (!cand) throw new Error('응답이 비어있어요');
+  if (cand.finishReason === 'SAFETY') throw new Error('안전 필터로 답할 수 없어요');
+  const reply = cand.content && cand.content.parts && cand.content.parts[0] && cand.content.parts[0].text;
+  if (!reply) throw new Error('응답을 받지 못했어요');
+  return reply.trim();
+}
+
+// ---- Speech recognition ----
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+$('mic-btn').addEventListener('click', function() {
+  if (!SR) {
+    alert('이 브라우저에서는 음성 인식이 지원되지 않아요.\nMac/iPhone의 Safari나 Chrome에서 사용해 주세요.');
+    return;
+  }
+  if (recognition) {
+    recognition.stop();
+    return;
+  }
+  recognition = new SR();
+  recognition.lang = 'ko-KR';
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  $('mic-btn').classList.add('listening');
+
+  recognition.onresult = function(event) {
+    const text = event.results[0][0].transcript;
+    const input = $('input');
+    input.value = (input.value ? input.value + ' ' : '') + text;
+    input.focus();
+  };
+  recognition.onerror = function(event) {
+    if (event.error === 'not-allowed') {
+      alert('마이크 사용 권한을 허용해 주세요.');
+    } else if (event.error !== 'no-speech' && event.error !== 'aborted') {
+      console.error('Speech error:', event.error);
+    }
+  };
+  recognition.onend = function() {
+    $('mic-btn').classList.remove('listening');
+    recognition = null;
+  };
+
+  try {
+    recognition.start();
+  } catch (e) {
+    $('mic-btn').classList.remove('listening');
+    recognition = null;
+  }
+});
+
+// Init
+goHome();
+
+// Re-scroll on viewport resize (keyboard show/hide)
+if (window.visualViewport) {
+  window.visualViewport.addEventListener('resize', function() {
+    if (currentMode) scrollMessages();
+  });
+}
+</script>
+
+</body>
+</html>
